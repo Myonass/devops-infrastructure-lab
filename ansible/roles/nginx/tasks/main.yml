@@ -1,0 +1,66 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create document root
+  ansible.builtin.file:
+    path: "{{ nginx_document_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Deploy HTML page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_document_root }}/index.html"
+    mode: '0644'
+
+- name: Deploy Nginx configuration
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/devops-lab
+    mode: '0644'
+  notify: Reload Nginx
+
+- name: Enable website
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/devops-lab
+    dest: /etc/nginx/sites-enabled/devops-lab
+    state: link
+  notify: Reload Nginx
+
+- name: Disable default website
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload Nginx
+
+- name: Validate Nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+
+- name: Ensure Nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Apply pending configuration changes
+  ansible.builtin.meta: flush_handlers
+
+- name: Check HTTP health endpoint
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ nginx_port }}/health"
+    status_code: 200
+  register: health_result
+  when: not ansible_check_mode
+
+- name: Display health check status
+  ansible.builtin.debug:
+    msg: "Nginx HTTP status: {{ health_result.status }}"
+  when: not ansible_check_mode

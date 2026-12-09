@@ -1,0 +1,14 @@
+*.retry
+*.log
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+.vault_pass
+.vault_password
+__pycache__/
+.venv/
+.vscode/
+.idea/
+ansible/inventory/hosts.ini

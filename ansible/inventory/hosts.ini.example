@@ -1,0 +1,13 @@
+[web]
+node01 ansible_host=192.0.2.11
+
+[db]
+node02 ansible_host=192.0.2.12
+
+[managed:children]
+web
+db
+
+[managed:vars]
+ansible_user=ubuntu
+ansible_python_interpreter=/usr/bin/python3

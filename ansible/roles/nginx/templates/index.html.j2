@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DevOps Infrastructure Lab</title>
+</head>
+<body>
+    <h1>DevOps Infrastructure Lab</h1>
+    <p>Deployed automatically with Ansible</p>
+
+    <h2>Server information</h2>
+
+    <p>Hostname: {{ ansible_facts['hostname'] }}</p>
+    <p>IP address: {{ ansible_host }}</p>
+    <p>OS: {{ ansible_facts['distribution'] }}</p>
+    <p>Kernel: {{ ansible_facts['kernel'] }}</p>
+    <p>RAM: {{ ansible_facts['memtotal_mb'] }} MB</p>
+</body>
+</html>

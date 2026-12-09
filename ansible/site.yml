@@ -1,0 +1,14 @@
+---
+- name: Bootstrap all managed servers
+  hosts: managed
+  become: true
+
+  roles:
+    - common
+
+- name: Configure web servers
+  hosts: web
+  become: true
+
+  roles:
+    - nginx

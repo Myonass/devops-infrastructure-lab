@@ -1,0 +1,21 @@
+---
+# defaults file for roles/common
+app_user: devops
+app_group: devops
+app_directory: /opt/devops-lab
+
+common_packages:
+  - curl
+  - git
+  - htop
+  - vim
+  - unzip
+  - wget
+  - ca-certificates
+  - jq
+  - tree
+
+app_directories:
+  - config
+  - logs
+  - data
